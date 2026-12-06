@@ -170,11 +170,14 @@
                                     <tbody>
                                         <t t-foreach="d.rows" t-as="row" t-key="row.id">
                                             <tr class="o_employee_dashboard_clickable"
-                                                tabindex="0"
-                                                t-att-aria-label="'Abrir empleado ' + row.name"
-                                                t-on-click="() => this.openEmployee(row.id)"
-                                                t-on-keydown="(ev) => this.onEmployeeKeydown(ev, row.id)">
-                                                <td t-esc="row.name"/>
+                                                t-on-click="() => this.openEmployee(row.id)">
+                                                <td>
+                                                    <button type="button"
+                                                            class="btn o_employee_dashboard_employee_link"
+                                                            t-on-click.stop="() => this.openEmployee(row.id)"
+                                                            t-att-aria-label="'Abrir empleado ' + row.name"
+                                                            t-esc="row.name"/>
+                                                </td>
                                                 <td t-esc="row.job"/>
                                                 <td t-esc="row.department"/>
                                                 <td t-esc="row.manager"/>

@@ -104,13 +104,6 @@ export class EmployeeDashboard extends Component {
         });
     }
 
-    onEmployeeKeydown(ev, id) {
-        if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            this.openEmployee(id);
-        }
-    }
-
     exportCsv() {
         if (!this.table || !this.table.numRows()) {
             return;

@@ -239,9 +239,20 @@
         tbody td { color: var(--mgx-ink); padding: .75rem 1rem; }
         tbody tr { transition: background-color .15s ease; }
         tbody tr:hover { background-color: #f0f4ef; }
-        tbody tr:focus-visible {
-            background-color: #e4eee8;
-            outline-offset: -3px;
+        .o_employee_dashboard_employee_link {
+            color: var(--mgx-ink);
+            padding: .2rem .35rem;
+            margin: -.2rem -.35rem;
+            border: 0;
+            font: inherit;
+            text-align: left;
+            &:hover { color: #285f54; text-decoration: underline; }
+            &:focus-visible {
+                color: #285f54;
+                outline: 3px solid #285f54;
+                outline-offset: 2px;
+                box-shadow: none;
+            }
         }
     }
 
