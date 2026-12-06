@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="hr_employee_dashboard.Dashboard">
+        <div class="o_employee_dashboard d-flex flex-column h-100 overflow-auto">
+            <div class="o_employee_dashboard_header d-flex flex-wrap align-items-center gap-2 p-3">
+                <div class="o_employee_dashboard_heading me-auto">
+                    <div class="o_employee_dashboard_heading_icon"><i class="oi" data-icon="group" aria-hidden="true"/></div>
+                    <div>
+                        <h4 class="mb-0">Dashboard de empleados</h4>
+                        <span>Una vista clara de tu equipo y su distribución</span>
+                    </div>
+                </div>
+                <input type="search" class="form-control o_employee_dashboard_search" placeholder="Buscar nombre, puesto, departamento o jefe…"
+                       aria-label="Buscar empleados"
+                       t-att-value="this.state.search" t-on-input="this.onSearch"/>
+                <select class="form-select o_employee_dashboard_select" aria-label="Filtrar por departamento" t-on-change="this.onDepartment">
+                    <option value="" t-att-selected="!this.state.department">Todos los departamentos</option>
+                    <t t-if="this.state.data">
+                        <t t-foreach="this.state.data.departments" t-as="dep" t-key="dep">
+                            <option t-att-value="dep" t-att-selected="dep === this.state.department" t-esc="dep"/>
+                        </t>
+                    </t>
+                </select>
+                <select class="form-select o_employee_dashboard_select" aria-label="Filtrar por compañía" t-on-change="this.onCompany">
+                    <option value="" t-att-selected="!this.state.company">Todas las compañías</option>
+                    <t t-if="this.state.data">
+                        <t t-foreach="this.state.data.companies" t-as="comp" t-key="comp">
+                            <option t-att-value="comp" t-att-selected="comp === this.state.company" t-esc="comp"/>
+                        </t>
+                    </t>
+                </select>
+                <button class="btn btn-light o_employee_dashboard_clear" t-on-click="this.clearFilters">
+                    <i class="oi me-1" data-icon="ink_eraser" aria-hidden="true"/> Limpiar
+                </button>
+                <button class="btn btn-light o_employee_dashboard_export" t-on-click="this.exportCsv">
+                    <i class="oi me-1" data-icon="download" aria-hidden="true"/> Exportar CSV
+                </button>
+            </div>
+
+            <t t-if="this.state.loading or !this.state.data">
+                <div class="p-5 text-center text-muted">Cargando empleados…</div>
+            </t>
+            <t t-else="">
+                <t t-set="d" t-value="this.state.data"/>
+                <div class="p-3">
+                    <!-- KPIs -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6 col-lg-3">
+                            <div class="o_employee_dashboard_card o_employee_dashboard_kpi o_employee_dashboard_kpi_blue">
+                                <div class="o_employee_dashboard_kpi_icon"><i class="oi" data-icon="group" aria-hidden="true"/></div>
+                                <div class="o_employee_dashboard_kpi_value" t-esc="d.kpis.total"/>
+                                <div class="o_employee_dashboard_kpi_label">Empleados</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="o_employee_dashboard_card o_employee_dashboard_kpi o_employee_dashboard_kpi_violet">
+                                <div class="o_employee_dashboard_kpi_icon"><i class="oi" data-icon="account_tree" aria-hidden="true"/></div>
+                                <div class="o_employee_dashboard_kpi_value" t-esc="d.kpis.departments"/>
+                                <div class="o_employee_dashboard_kpi_label">Departamentos (<t t-esc="d.kpis.avgPerDepartment"/> por depto.)</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="o_employee_dashboard_card o_employee_dashboard_kpi o_employee_dashboard_kpi_green">
+                                <div class="o_employee_dashboard_kpi_icon"><i class="oi" data-icon="check_circle" aria-hidden="true"/></div>
+                                <div class="o_employee_dashboard_kpi_value"><t t-esc="d.kpis.withManagerPct"/>%</div>
+                                <div class="o_employee_dashboard_kpi_label">Con jefe asignado</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="o_employee_dashboard_card o_employee_dashboard_kpi o_employee_dashboard_kpi_amber">
+                                <div class="o_employee_dashboard_kpi_icon"><i class="oi" data-icon="person_add" aria-hidden="true"/></div>
+                                <div class="o_employee_dashboard_kpi_value" t-esc="d.kpis.newThisYear"/>
+                                <div class="o_employee_dashboard_kpi_label">Altas registradas en <t t-esc="d.kpis.year"/></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <t t-if="!d.total">
+                        <div class="o_employee_dashboard_card p-5 text-center text-muted">No hay empleados con los filtros actuales.</div>
+                    </t>
+                    <t t-else="">
+                        <div class="row g-3 mb-3">
+                            <!-- By department -->
+                            <div class="col-12 col-lg-6">
+                                <div class="o_employee_dashboard_card o_employee_dashboard_chart_card">
+                                    <h6 class="o_employee_dashboard_card_title"><span class="o_employee_dashboard_title_icon o_icon_blue"><i class="oi" data-icon="account_tree" aria-hidden="true"/></span> Por departamento <small class="text-muted">(clic para filtrar)</small></h6>
+                                    <t t-foreach="d.byDepartment" t-as="item" t-key="item.label">
+                                        <div class="o_employee_dashboard_bar_row o_employee_dashboard_clickable"
+                                             t-att-class="{'o_employee_dashboard_active': item.label === this.state.department}"
+                                             role="button"
+                                             tabindex="0"
+                                             t-att-aria-pressed="item.label === this.state.department ? 'true' : 'false'"
+                                             t-on-click="() => this.onFocusDepartment(item.label)"
+                                             t-on-keydown="(ev) => this.onDepartmentKeydown(ev, item.label)">
+                                            <div class="o_employee_dashboard_bar_label" t-esc="item.label" t-att-title="item.label"/>
+                                            <div class="o_employee_dashboard_bar_track"><div class="o_employee_dashboard_bar_fill" t-attf-style="width: #{item.width}%"/></div>
+                                            <div class="o_employee_dashboard_bar_value"><t t-esc="item.total"/> · <t t-esc="item.pct"/>%</div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <!-- By job -->
+                            <div class="col-12 col-lg-6">
+                                <div class="o_employee_dashboard_card o_employee_dashboard_chart_card">
+                                    <h6 class="o_employee_dashboard_card_title"><span class="o_employee_dashboard_title_icon o_icon_violet"><i class="oi" data-icon="work" aria-hidden="true"/></span> Por puesto <small class="text-muted">(top 10)</small></h6>
+                                    <t t-foreach="d.byJob" t-as="item" t-key="item.label">
+                                        <div class="o_employee_dashboard_bar_row">
+                                            <div class="o_employee_dashboard_bar_label" t-esc="item.label" t-att-title="item.label"/>
+                                            <div class="o_employee_dashboard_bar_track"><div class="o_employee_dashboard_bar_fill o_employee_dashboard_alt" t-attf-style="width: #{item.width}%"/></div>
+                                            <div class="o_employee_dashboard_bar_value"><t t-esc="item.total"/> · <t t-esc="item.pct"/>%</div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <!-- Hires per month -->
+                            <div class="col-12 col-lg-6">
+                                <div class="o_employee_dashboard_card o_employee_dashboard_chart_card">
+                                    <h6 class="o_employee_dashboard_card_title"><span class="o_employee_dashboard_title_icon o_icon_green"><i class="oi" data-icon="bar_chart" aria-hidden="true"/></span> Altas registradas por mes <small class="text-muted">(últimos 12)</small></h6>
+                                    <div class="o_employee_dashboard_months">
+                                        <t t-foreach="d.byMonth" t-as="m" t-key="m.key">
+                                            <div class="o_employee_dashboard_month">
+                                                <div class="o_employee_dashboard_month_value" t-esc="m.total"/>
+                                                <div class="o_employee_dashboard_month_bar" t-attf-style="height: #{m.height}%"/>
+                                                <div class="o_employee_dashboard_month_label" t-esc="m.label"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Location and type -->
+                            <div class="col-12 col-lg-3">
+                                <div class="o_employee_dashboard_card o_employee_dashboard_side_card o_employee_dashboard_location_card">
+                                    <h6 class="o_employee_dashboard_card_title"><span class="o_employee_dashboard_title_icon o_icon_amber"><i class="oi" data-icon="location_on" aria-hidden="true"/></span> Ubicación</h6>
+                                    <t t-foreach="d.byLocation" t-as="item" t-key="item.label">
+                                        <div class="o_employee_dashboard_simple_row">
+                                            <span class="text-truncate" t-esc="item.label"/>
+                                            <strong t-esc="item.total"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <div class="o_employee_dashboard_card o_employee_dashboard_side_card o_employee_dashboard_type_card">
+                                    <h6 class="o_employee_dashboard_card_title"><span class="o_employee_dashboard_title_icon o_icon_violet"><i class="oi" data-icon="badge" aria-hidden="true"/></span> Tipo de empleado</h6>
+                                    <t t-foreach="d.byType" t-as="item" t-key="item.label">
+                                        <div class="o_employee_dashboard_simple_row">
+                                            <span class="text-truncate" t-esc="item.label"/>
+                                            <strong><t t-esc="item.total"/> <small class="text-muted">(<t t-esc="item.pct"/>%)</small></strong>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="o_employee_dashboard_card o_employee_dashboard_table_card">
+                            <h6 class="o_employee_dashboard_card_title"><span class="o_employee_dashboard_title_icon o_icon_blue"><i class="oi" data-icon="contacts" aria-hidden="true"/></span> Directorio de empleados</h6>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Nombre</th><th>Puesto</th><th>Departamento</th>
+                                            <th>Jefe</th><th>Ubicación</th><th>Tipo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="d.rows" t-as="row" t-key="row.id">
+                                            <tr class="o_employee_dashboard_clickable"
+                                                tabindex="0"
+                                                t-att-aria-label="'Abrir empleado ' + row.name"
+                                                t-on-click="() => this.openEmployee(row.id)"
+                                                t-on-keydown="(ev) => this.onEmployeeKeydown(ev, row.id)">
+                                                <td t-esc="row.name"/>
+                                                <td t-esc="row.job"/>
+                                                <td t-esc="row.department"/>
+                                                <td t-esc="row.manager"/>
+                                                <td t-esc="row.location"/>
+                                                <td t-esc="row.type"/>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div t-if="d.truncated" class="text-muted small pt-2">
+                                Se muestran los primeros 100 de <t t-esc="d.total"/>. La exportación a CSV incluye todos.
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

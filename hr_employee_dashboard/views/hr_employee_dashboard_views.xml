@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_dashboard_action" model="ir.actions.client">
+        <field name="name">Employee Dashboard</field>
+        <field name="tag">hr_employee_dashboard</field>
+    </record>
+
+    <menuitem id="hr_employee_dashboard_menu"
+              name="Dashboard"
+              parent="hr.menu_hr_root"
+              action="hr_employee_dashboard_action"
+              groups="hr.group_hr_user"
+              sequence="5"/>
+</odoo>
