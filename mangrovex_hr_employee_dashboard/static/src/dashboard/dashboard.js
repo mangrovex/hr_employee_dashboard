@@ -18,7 +18,7 @@ const FIELDS = [
 ];
 
 export class EmployeeDashboard extends Component {
-    static template = "hr_employee_dashboard.Dashboard";
+    static template = "mangrovex_hr_employee_dashboard.Dashboard";
 
     setup() {
         this.orm = useService("orm");
@@ -119,4 +119,4 @@ export class EmployeeDashboard extends Component {
     }
 }
 
-registry.category("actions").add("hr_employee_dashboard", EmployeeDashboard);
+registry.category("actions").add("mangrovex_hr_employee_dashboard", EmployeeDashboard);

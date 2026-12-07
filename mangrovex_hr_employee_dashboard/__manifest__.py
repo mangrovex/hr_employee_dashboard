@@ -21,11 +21,11 @@ export.
     ],
     "assets": {
         "web.assets_backend": [
-            "hr_employee_dashboard/static/lib/arquero/arquero.min.js",
-            "hr_employee_dashboard/static/src/dashboard/dashboard_data.js",
-            "hr_employee_dashboard/static/src/dashboard/dashboard.js",
-            "hr_employee_dashboard/static/src/dashboard/dashboard.xml",
-            "hr_employee_dashboard/static/src/dashboard/dashboard.scss",
+            "mangrovex_hr_employee_dashboard/static/lib/arquero/arquero.min.js",
+            "mangrovex_hr_employee_dashboard/static/src/dashboard/dashboard_data.js",
+            "mangrovex_hr_employee_dashboard/static/src/dashboard/dashboard.js",
+            "mangrovex_hr_employee_dashboard/static/src/dashboard/dashboard.xml",
+            "mangrovex_hr_employee_dashboard/static/src/dashboard/dashboard.scss",
         ],
     },
     "installable": True,

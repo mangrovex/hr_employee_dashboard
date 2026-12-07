@@ -1,0 +1,4 @@
+- [x] 1.1 Renombrar la carpeta y alinear las referencias del módulo.
+- [x] 1.2 Verificar manifiesto, recursos y registro de acción (COMP-004).
+- [ ] 1.3 Verificar instalación en Odoo 20 y confirmar la ficha pública.
+- [ ] 1.4 Revisar el resultado y archivar el cambio.

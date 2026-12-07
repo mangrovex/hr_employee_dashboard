@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-    <t t-name="hr_employee_dashboard.Dashboard">
+    <t t-name="mangrovex_hr_employee_dashboard.Dashboard">
         <div class="o_employee_dashboard d-flex flex-column h-100 overflow-auto">
             <div class="o_employee_dashboard_header d-flex flex-wrap align-items-center gap-2 p-3">
                 <div class="o_employee_dashboard_heading me-auto">

@@ -1,0 +1,1 @@
+Cambiar el nombre técnico a `mangrovex_hr_employee_dashboard` para resolver la colisión reportada por Odoo Apps en la publicación de la rama 20.0. Se conserva el nombre visible Employee Dashboard y el flujo existente de consulta de empleados. La migración de instalaciones previas queda fuera del alcance.
