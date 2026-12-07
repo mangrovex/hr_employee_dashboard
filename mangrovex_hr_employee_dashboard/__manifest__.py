@@ -15,6 +15,7 @@ export.
     "author": "Mangrovex",
     "website": "https://mangrovex.github.io",
     "license": "LGPL-3",
+    "images": ["static/description/thumbnail.png"],
     "depends": ["hr"],
     "data": [
         "views/hr_employee_dashboard_views.xml",
